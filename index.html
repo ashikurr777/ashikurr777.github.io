@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whitelist Claims - Retro 95 Style</title>
+    <style>
+        /* Windows 95 Retro Style */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #008080;
+            font-family: 'Courier New', 'MS Sans Serif', 'Segoe UI', monospace;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        /* Main Window */
+        .window {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #c0c0c0;
+            border: 3px solid;
+            border-color: #ffffff #808080 #808080 #ffffff;
+            box-shadow: 2px 2px 0px 0px #000000;
+        }
+
+        /* Title Bar */
+        .title-bar {
+            background: #000080;
+            padding: 4px 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .title-text {
+            letter-spacing: 1px;
+        }
+
+        .title-buttons {
+            display: flex;
+            gap: 2px;
+        }
+
+        .title-btn {
+            background: #c0c0c0;
+            width: 24px;
+            height: 20px;
+            text-align: center;
+            line-height: 18px;
+            font-weight: bold;
+            border: 1px solid;
+            border-color: #ffffff #808080 #808080 #ffffff;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .title-btn:active {
+            border-color: #808080 #ffffff #ffffff #808080;
+        }
+
+        /* Menu Bar */
+        .menu-bar {
+            background: #c0c0c0;
+            padding: 4px 6px;
+            display: flex;
+            gap: 10px;
+            border-bottom: 1px solid #808080;
+        }
+
+        .menu-item {
+            padding: 2px 8px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .menu-item:hover {
+            background: #000080;
+            color: white;
+        }
+
+        /* Content Area */
+        .content {
+            padding: 20px;
+            background: #c0c0c0;
+            min-height: 400px;
+        }
+
+        /* Status Bar */
+        .status-bar {
+            background: #c0c0c0;
+            padding: 4px 6px;
+            border-top: 1px solid #808080;
+            font-size: 11px;
+            display: flex;
+            justify-content: space-between;
+            font-family: monospace;
+        }
+
+        /* Table Style */
+        .data-table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+            border: 2px solid;
+            border-color: #808080 #ffffff #ffffff #808080;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+        }
+
+        .data-table th {
+            background: #000080;
+            color: white;
+            padding: 8px;
+            text-align: left;
+            border: 1px solid #c0c0c0;
+            font-weight: bold;
+        }
+
+        .data-table td {
+            padding: 8px;
+            border: 1px solid #808080;
+            background: white;
+        }
+
+        .data-table tr:hover td {
+            background: #c0c0c0;
+        }
+
+        /* Buttons */
+        .retro-btn {
+            background: #c0c0c0;
+            padding: 8px 16px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            font-weight: bold;
+            border: 2px solid;
+            border-color: #ffffff #808080 #808080 #ffffff;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+
+        .retro-btn:active {
+            border-color: #808080 #ffffff #ffffff #808080;
+        }
+
+        /* Loading */
+        .loading {
+            background: #ffffe0;
+            padding: 20px;
+            text-align: center;
+            border: 2px solid;
+            border-color: #808080 #ffffff #ffffff #808080;
+            font-family: monospace;
+        }
+
+        /* Counter */
+        .counter-box {
+            background: #c0c0c0;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 2px solid;
+            border-color: #808080 #ffffff #ffffff #808080;
+            font-family: monospace;
+            font-size: 14px;
+        }
+
+        .counter-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #000080;
+        }
+
+        /* Scrollbar */
+        .table-container {
+            overflow-x: auto;
+            border: 2px inset #808080;
+            background: white;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            color: #c0c0c0;
+            font-size: 11px;
+            font-family: monospace;
+        }
+        
+        /* US Time indicator */
+        .timezone-badge {
+            background: #000080;
+            color: #ffff00;
+            padding: 2px 6px;
+            border-radius: 2px;
+            font-size: 10px;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="window">
+        <!-- Title Bar -->
+        <div class="title-bar">
+            <span class="title-text">📡 WL_CLAIM.EXE - Whitelist Database Viewer (US Eastern Time)</span>
+            <div class="title-buttons">
+                <div class="title-btn">_</div>
+                <div class="title-btn">□</div>
+                <div class="title-btn">✕</div>
+            </div>
+        </div>
+
+        <!-- Menu Bar -->
+        <div class="menu-bar">
+            <span class="menu-item">File</span>
+            <span class="menu-item">Edit</span>
+            <span class="menu-item">View</span>
+            <span class="menu-item">Tools</span>
+            <span class="menu-item">Help</span>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Stats Panel -->
+            <div class="counter-box">
+                <span>📊 TOTAL ENTRIES: </span>
+                <span class="counter-number" id="totalCount">0</span>
+                <span style="margin-left: 20px;">🕐 US Eastern Time: </span>
+                <span id="lastUpdate">--:--:--</span>
+                <span class="timezone-badge">EST/EDT</span>
+                <button class="retro-btn" id="refreshBtn" style="float: right; margin: -5px 0;">⟳ REFRESH</button>
+            </div>
+
+            <!-- Data Table -->
+            <div class="table-container">
+                <table class="data-table" id="dataTable">
+                    <thead>
+                        <tr>
+                            <th width="5%">#</th>
+                            <th width="40%">💳 WALLET ADDRESS</th>
+                            <th width="30%">🐦 TWITTER USERNAME</th>
+                            <th width="25%">🔗 REFERRAL TWITTER</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <tr>
+                            <td colspan="4" style="text-align: center;">⟳ LOADING DATA FROM DATABASE...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Export Button -->
+            <div style="margin-top: 15px; text-align: right;">
+                <button class="retro-btn" id="exportBtn">📁 EXPORT TO CSV</button>
+                <button class="retro-btn" id="copyBtn">📋 COPY ALL</button>
+            </div>
+        </div>
+
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <span>💾 Ready</span>
+            <span>📡 Connected to Firebase</span>
+            <span>🇺🇸 US Eastern Time</span>
+        </div>
+    </div>
+    <div class="footer">
+        <span>© 1995-2025 WHITELIST CLAIMS SYSTEM | v1.0 | All times US Eastern (ET)</span>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+
+    <script>
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyAnCxyqbCaX_T9Y01lfypvq0HJVtSY8qR0",
+            authDomain: "punkswl.firebaseapp.com",
+            databaseURL: "https://punkswl-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "punkswl",
+            storageBucket: "punkswl.firebasestorage.app",
+            messagingSenderId: "810500731524",
+            appId: "1:810500731524:web:c6c52dd5191a19a67348d1",
+            measurementId: "G-7SXN0TR713"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        let allEntries = [];
+
+        // Function to get current US Eastern Time
+        function getUSEasternTime() {
+            const options = {
+                timeZone: 'America/New_York',
+                hour12: true,
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                month: '2-digit',
+                day: '2-digit',
+                year: 'numeric'
+            };
+            const formatter = new Intl.DateTimeFormat('en-US', options);
+            return formatter.format(new Date());
+        }
+
+        // Function to get formatted US time for display
+        function updateUSClock() {
+            const usTime = getUSEasternTime();
+            document.getElementById('lastUpdate').innerText = usTime;
+        }
+
+        // Function to extract wallet, twitter, referral from any data structure
+        function extractFields(obj, id = null) {
+            const results = [];
+            
+            function searchInObject(data, parentId = null) {
+                if (!data || typeof data !== 'object') return;
+                
+                // Check if current object has wallet/twitter fields
+                let wallet = null;
+                let twitter = null;
+                let referral = null;
+                
+                // Common field names for wallet
+                const walletKeys = ['wallet', 'walletAddress', 'address', 'wallet_address', 'walletId', 'wallet_id', 'account', 'userWallet'];
+                // Common field names for twitter
+                const twitterKeys = ['twitter', 'twitterUsername', 'username', 'user', 'twitterId', 'twitter_id', 'twitterName', 'twitter_name', 'twitterHandle', 'handle'];
+                // Common field names for referral
+                const referralKeys = ['referral', 'ref', 'referrer', 'referredBy', 'referralTwitter', 'refTwitter', 'referralTwitterUsername', 'referrerTwitter', 'invitedBy'];
+                
+                // Search for wallet
+                for (let key of walletKeys) {
+                    if (data[key] && typeof data[key] === 'string') {
+                        wallet = data[key];
+                        break;
+                    }
+                }
+                
+                // Search for twitter
+                for (let key of twitterKeys) {
+                    if (data[key] && typeof data[key] === 'string') {
+                        twitter = data[key];
+                        break;
+                    }
+                }
+                
+                // Search for referral
+                for (let key of referralKeys) {
+                    if (data[key] && typeof data[key] === 'string') {
+                        referral = data[key];
+                        break;
+                    }
+                }
+                
+                // If we found at least wallet OR twitter, add as entry
+                if (wallet || twitter) {
+                    results.push({
+                        id: parentId || id || results.length,
+                        wallet: wallet || 'N/A',
+                        twitter: twitter || 'N/A',
+                        referral: referral || 'N/A'
+                    });
+                }
+                
+                // Recursively search nested objects
+                for (let key in data) {
+                    if (data[key] && typeof data[key] === 'object') {
+                        searchInObject(data[key], key);
+                    }
+                }
+            }
+            
+            searchInObject(obj);
+            return results;
+        }
+
+        async function fetchData() {
+            const statusDiv = document.querySelector('.status-bar span:first-child');
+            statusDiv.innerHTML = '⏳ Fetching data...';
+            
+            try {
+                // Try multiple common paths
+                const paths = ['/', '/whitelist', '/claims', '/submissions', '/users', '/form', '/data', '/entries'];
+                let allData = null;
+                let usedPath = '';
+                
+                for (let path of paths) {
+                    try {
+                        const snapshot = await database.ref(path).once('value');
+                        const data = snapshot.val();
+                        if (data && (typeof data === 'object') && Object.keys(data).length > 0) {
+                            allData = data;
+                            usedPath = path;
+                            break;
+                        }
+                    } catch(e) { continue; }
+                }
+                
+                // If no data found in common paths, try root
+                if (!allData) {
+                    const rootSnap = await database.ref('/').once('value');
+                    allData = rootSnap.val();
+                    usedPath = '/';
+                }
+                
+                if (allData) {
+                    // Extract entries
+                    allEntries = extractFields(allData);
+                    
+                    // Remove duplicates based on wallet address (if available)
+                    const uniqueEntries = new Map();
+                    for (let entry of allEntries) {
+                        const key = entry.wallet !== 'N/A' ? entry.wallet : entry.twitter;
+                        if (!uniqueEntries.has(key)) {
+                            uniqueEntries.set(key, entry);
+                        }
+                    }
+                    allEntries = Array.from(uniqueEntries.values());
+                    
+                    displayData(allEntries);
+                    
+                    const count = allEntries.length;
+                    document.getElementById('totalCount').innerText = count;
+                    
+                    // Update US Eastern Time
+                    updateUSClock();
+                    
+                    statusDiv.innerHTML = `✅ Loaded ${count} entries from ${usedPath} (US ET)`;
+                } else {
+                    throw new Error('No data found');
+                }
+                
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('tableBody').innerHTML = `
+                    <tr>
+                        <td colspan="4" style="text-align: center; color: red;">
+                            ⚠️ NO DATA FOUND IN DATABASE<br>
+                            <small>Make sure form submissions exist</small>
+                        </td>
+                    </tr>
+                `;
+                document.getElementById('totalCount').innerText = '0';
+                document.querySelector('.status-bar span:first-child').innerHTML = '❌ Connection error';
+            }
+        }
+        
+        function displayData(entries) {
+            const tbody = document.getElementById('tableBody');
+            
+            if (!entries || entries.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" style="text-align: center;">
+                            📭 NO ENTRIES FOUND IN WHITELIST
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            let html = '';
+            entries.forEach((entry, index) => {
+                html += `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td style="font-family: monospace; font-size: 12px;">${escapeHtml(entry.wallet)}</td>
+                        <td>@${escapeHtml(entry.twitter.replace('@', ''))}</td>
+                        <td>${entry.referral !== 'N/A' ? '@' + escapeHtml(entry.referral.replace('@', '')) : '—'}</td>
+                    </tr>
+                `;
+            });
+            
+            tbody.innerHTML = html;
+        }
+        
+        function exportToCSV() {
+            if (allEntries.length === 0) {
+                alert('No data to export!');
+                return;
+            }
+            
+            let csvRows = [['Wallet Address', 'Twitter Username', 'Referral Twitter Username', 'Export Time (US Eastern)']];
+            
+            const exportTime = getUSEasternTime();
+            
+            for (let entry of allEntries) {
+                csvRows.push([
+                    entry.wallet,
+                    entry.twitter.startsWith('@') ? entry.twitter : '@' + entry.twitter,
+                    entry.referral !== 'N/A' ? (entry.referral.startsWith('@') ? entry.referral : '@' + entry.referral) : '',
+                    exportTime
+                ]);
+            }
+            
+            const csvString = csvRows.map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n');
+            const blob = new Blob(["\uFEFF" + csvString], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            const now = new Date();
+            const usTimeForFilename = getUSEasternTime().replace(/[/,: ]/g, '-');
+            const filename = `whitelist_export_US_${usTimeForFilename}.csv`;
+            
+            link.href = url;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            
+            const statusSpan = document.querySelector('.status-bar span:first-child');
+            statusSpan.innerHTML = `💾 Exported ${allEntries.length} entries to CSV (US ET)`;
+            setTimeout(() => {
+                statusSpan.innerHTML = '💾 Ready';
+            }, 3000);
+        }
+        
+        function copyAllData() {
+            if (allEntries.length === 0) {
+                alert('No data to copy!');
+                return;
+            }
+            
+            let textToCopy = `WHITELIST DATA EXPORT - US EASTERN TIME: ${getUSEasternTime()}\n`;
+            textToCopy += '='.repeat(75) + '\n';
+            textToCopy += 'WALLET ADDRESS | TWITTER USERNAME | REFERRAL TWITTER\n';
+            textToCopy += '='.repeat(75) + '\n';
+            
+            for (let entry of allEntries) {
+                textToCopy += `${entry.wallet} | @${entry.twitter.replace('@', '')} | ${entry.referral !== 'N/A' ? '@' + entry.referral.replace('@', '') : '—'}\n`;
+            }
+            
+            textToCopy += '\n' + '='.repeat(75) + '\n';
+            textToCopy += `Total Entries: ${allEntries.length} | Exported on: ${getUSEasternTime()} (US Eastern Time)`;
+            
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const statusSpan = document.querySelector('.status-bar span:first-child');
+                statusSpan.innerHTML = `📋 Copied ${allEntries.length} entries to clipboard (US ET)!`;
+                setTimeout(() => {
+                    statusSpan.innerHTML = '💾 Ready';
+                }, 2000);
+            }).catch(() => {
+                alert('Failed to copy');
+            });
+        }
+        
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str).replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+        
+        // Event Listeners
+        document.getElementById('refreshBtn').addEventListener('click', fetchData);
+        document.getElementById('exportBtn').addEventListener('click', exportToCSV);
+        document.getElementById('copyBtn').addEventListener('click', copyAllData);
+        
+        // Load data on page load
+        fetchData();
+        
+        // Update US clock every second
+        setInterval(updateUSClock, 1000);
+        
+        // Auto-refresh every 30 seconds
+        setInterval(fetchData, 30000);
+    </script>
+</body>
+</html>
